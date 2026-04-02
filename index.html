@@ -3,318 +3,375 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lista de Mercado Keto — 2 Semanas</title>
+<title>Plan Keto Semanal</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --ink:       #1A1A18;
-    --ink-mid:   #454440;
-    --ink-soft:  #6E6C68;
-    --border:    rgba(26,26,24,0.1);
-    --border-md: rgba(26,26,24,0.16);
-    --cream:     #FAF7F2;
-    --cream-dk:  #F0ECE4;
-    --green:     #1B4332;
-    --green-mid: #2D6A4F;
-    --green-lt:  #4E9E74;
-    --green-pale:#D8EFDF;
-    --green-faint:#F0F7F2;
-    --amber:     #92540A;
-    --amber-lt:  #FEF3E2;
-    --red-soft:  #7B2D2D;
-    --red-lt:    #FDEAEA;
-    --blue:      #1D3F6B;
-    --blue-lt:   #EBF0F8;
-    --purple:    #3D2060;
-    --purple-lt: #F0EBF8;
-    --r: 10px;
+    --green-deep:  #1A3D28;
+    --green-mid:   #2D6145;
+    --green-light: #4A8E6A;
+    --green-pale:  #E5F0E9;
+    --green-faint: #F2F7F4;
+    --amber:       #B8711A;
+    --amber-light: #FBF0DC;
+    --amber-pale:  #FEF8EE;
+    --red-soft:    #8B2E2E;
+    --red-pale:    #FAEAEA;
+    --cream:       #FAF7F2;
+    --cream-dark:  #EDE9E0;
+    --ink:         #1C1C1A;
+    --ink-mid:     #4A4843;
+    --ink-light:   #7A7874;
+    --border:      rgba(28,28,26,0.1);
+    --border-mid:  rgba(28,28,26,0.18);
+    --radius:      12px;
+    --radius-sm:   8px;
   }
 
   body {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Georgia', 'Times New Roman', serif;
     background: var(--cream);
     color: var(--ink);
+    min-height: 100vh;
     padding: 0;
-    font-size: 14px;
   }
 
   /* HEADER */
   .header {
-    background: var(--green);
-    color: white;
-    padding: 24px 24px 20px;
+    background: var(--green-deep);
+    padding: 28px 28px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 20px; left: 60px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
   }
   .header-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 12px;
+    margin-bottom: 20px;
   }
-  .header-eyebrow {
-    font-size: 10px;
-    letter-spacing: .14em;
+  .header-title {
+    color: rgba(255,255,255,0.95);
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+  .header-title span {
+    display: block;
+    font-size: 12px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.5);
     margin-bottom: 5px;
+    font-weight: 400;
   }
-  .header-title {
-    font-family: Georgia, serif;
-    font-size: 22px;
-    font-weight: normal;
-    color: white;
-    line-height: 1.2;
-  }
-  .header-meta {
+  .header-badges {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-end;
   }
-  .hbadge {
-    font-size: 10px;
-    letter-spacing: .05em;
-    padding: 4px 10px;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.1);
-    border: 0.5px solid rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.75);
-    white-space: nowrap;
-  }
-  .header-stats {
-    display: flex;
-    gap: 16px;
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 0.5px solid rgba(255,255,255,0.15);
-    flex-wrap: wrap;
-  }
-  .hstat { text-align: left; }
-  .hstat-val {
-    font-family: Georgia, serif;
-    font-size: 20px;
-    color: #9FD8B4;
-    line-height: 1;
-  }
-  .hstat-label {
+  .header-badge {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 10px;
     letter-spacing: .06em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.45);
-    margin-top: 2px;
-  }
-  .hstat-sep { width: 0.5px; background: rgba(255,255,255,0.15); }
-
-  /* PROGRESS BAR */
-  .progress-bar {
-    padding: 12px 24px;
-    background: var(--green);
-    border-top: 0.5px solid rgba(255,255,255,0.1);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .pb-track {
-    flex: 1; height: 4px;
-    background: rgba(255,255,255,0.15);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .pb-fill {
-    height: 100%;
-    background: #9FD8B4;
-    border-radius: 2px;
-    transition: width .4s ease;
-    width: 0%;
-  }
-  .pb-label {
-    font-size: 11px;
-    color: rgba(255,255,255,0.55);
-    min-width: 60px;
-    text-align: right;
-  }
-  #checked-count { color: #9FD8B4; font-weight: 500; }
-
-  /* CATEGORIES */
-  .content { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-
-  .category {
-    background: white;
-    border: 0.5px solid var(--border);
-    border-radius: var(--r);
-    overflow: hidden;
-  }
-  .cat-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 14px;
-    border-bottom: 0.5px solid var(--border);
-    cursor: pointer;
-    user-select: none;
-  }
-  .cat-icon {
-    width: 30px; height: 30px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px;
-    flex-shrink: 0;
-  }
-  .cat-title {
-    font-family: Georgia, serif;
-    font-size: 15px;
-    font-weight: normal;
-    color: var(--ink);
-  }
-  .cat-sub {
-    font-size: 11px;
-    color: var(--ink-soft);
-    margin-top: 1px;
-  }
-  .cat-count {
-    margin-left: auto;
-    font-size: 11px;
-    color: var(--ink-soft);
-    background: var(--cream);
-    border: 0.5px solid var(--border);
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 20px;
-    white-space: nowrap;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.65);
+    background: rgba(255,255,255,0.07);
   }
-  .cat-arrow {
-    font-size: 10px;
-    color: var(--ink-soft);
-    transition: transform .2s;
-  }
-  .category.collapsed .cat-arrow { transform: rotate(-90deg); }
-  .category.collapsed .cat-body { display: none; }
+  .header-badge.hl { background: rgba(184,113,26,0.3); border-color: rgba(184,113,26,0.5); color: #F5C97A; }
 
-  /* ITEMS */
-  .cat-body { padding: 4px 0; }
-  .item {
+  /* DAY TABS */
+  .day-tabs {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 9px 14px;
-    border-bottom: 0.5px solid var(--border);
-    transition: background .12s;
-    cursor: pointer;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 4px;
   }
-  .item:last-child { border-bottom: none; }
-  .item:hover { background: var(--cream-dk); }
-  .item.done { opacity: 0.45; }
-  .item.done .item-name { text-decoration: line-through; }
-
-  .cb {
-    width: 18px; height: 18px;
-    border: 1.5px solid var(--border-md);
-    border-radius: 4px;
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
     flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    margin-top: 1px;
-    transition: all .15s;
-    font-size: 10px;
-    color: white;
-  }
-  .item.done .cb {
-    background: var(--green-mid);
-    border-color: var(--green-mid);
-  }
-  .item.done .cb::after { content: '✓'; }
-
-  .item-info { flex: 1; min-width: 0; }
-  .item-name {
-    font-size: 13.5px;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-  .item-note {
+    padding: 12px 16px 14px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 11px;
-    color: var(--ink-soft);
-    margin-top: 2px;
-    line-height: 1.4;
-  }
-  .item-qty {
-    font-size: 13px;
     font-weight: 500;
-    color: var(--green-mid);
-    text-align: right;
-    min-width: 70px;
-    flex-shrink: 0;
-    line-height: 1.3;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+    position: relative;
   }
-  .item-unit {
-    font-size: 10px;
-    font-weight: 400;
-    color: var(--ink-soft);
+  .day-tab:hover { color: rgba(255,255,255,0.75); }
+  .day-tab.active {
+    color: rgba(255,255,255,0.95);
+    border-bottom-color: #7AC99A;
+  }
+  .day-tab .day-num {
     display: block;
+    font-size: 18px;
+    font-family: 'Georgia', serif;
+    font-weight: normal;
+    letter-spacing: 0;
+    line-height: 1;
+    margin-bottom: 3px;
+    color: rgba(255,255,255,0.6);
+    transition: color .2s;
   }
-
-  /* TAGS */
-  .item-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 5px;
-  }
-  .itag {
+  .day-tab.active .day-num { color: #7AC99A; }
+  .day-tab.fish-day .day-num::after {
+    content: '🐟';
     font-size: 10px;
-    padding: 2px 7px;
-    border-radius: 20px;
-    letter-spacing: .02em;
+    position: absolute;
+    top: 8px;
+    right: 8px;
   }
-  .itag-liver  { background: var(--green-pale); color: var(--green); border: 0.5px solid rgba(27,67,50,.2); }
-  .itag-warn   { background: var(--amber-lt); color: var(--amber); border: 0.5px solid rgba(146,84,10,.2); }
-  .itag-fish   { background: var(--blue-lt); color: var(--blue); border: 0.5px solid rgba(29,63,107,.2); }
-  .itag-crit   { background: var(--red-lt); color: var(--red-soft); border: 0.5px solid rgba(123,45,45,.2); }
 
-  /* SEPARATOR */
-  .section-sep {
+  /* MAIN CONTENT */
+  .main { padding: 20px 20px 32px; }
+
+  /* DAY PANEL */
+  .day-panel { display: none; animation: fadeUp .25s ease; }
+  .day-panel.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DAY HEADER */
+  .day-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-intro-name {
+    font-size: 26px;
+    color: var(--green-deep);
+    font-weight: normal;
+    letter-spacing: -.3px;
+  }
+  .day-intro-sub {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 11px;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: var(--ink-soft);
-    padding: 8px 14px 4px;
-    background: var(--green-faint);
+    color: var(--ink-light);
+    margin-top: 2px;
+  }
+  .macros-pill {
+    display: flex;
+    gap: 10px;
+  }
+  .mpill {
+    text-align: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .mpill-val {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .mpill-key {
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-top: 2px;
+  }
+  .mpill-sep {
+    width: 0.5px;
+    background: var(--border-mid);
+    height: 30px;
+    align-self: center;
+  }
+
+  /* MEAL CARDS */
+  .meals { display: flex; flex-direction: column; gap: 10px; }
+
+  .meal-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .meal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
     border-bottom: 0.5px solid var(--border);
   }
-
-  /* FOOTER NOTE */
-  .note-card {
-    background: var(--green-faint);
-    border: 0.5px solid rgba(27,67,50,.2);
-    border-radius: var(--r);
-    padding: 13px 16px;
+  .meal-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
   }
-  .note-title {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--green);
-    margin-bottom: 6px;
+  .icon-break { background: var(--amber-light); }
+  .icon-lunch { background: var(--green-pale); }
+  .icon-dinner { background: #EBE8F5; }
+  .icon-snack { background: var(--cream-dark); }
+
+  .meal-type {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+  .meal-kcal {
+    margin-left: auto;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    color: var(--ink-light);
+    background: var(--cream);
+    padding: 3px 8px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border);
+  }
+
+  .meal-body { padding: 13px 14px 14px; }
+  .meal-name {
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 5px;
+    line-height: 1.3;
+    font-weight: normal;
+  }
+  .meal-desc {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px;
+    color: var(--ink-mid);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .meal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tag {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 20px;
     letter-spacing: .03em;
   }
-  .note-list {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .note-item {
-    font-size: 12px;
-    color: var(--ink-mid);
-    display: flex;
-    gap: 6px;
-    line-height: 1.5;
-  }
-  .note-dot { color: var(--green-lt); flex-shrink: 0; }
+  .tag-green  { background: var(--green-pale); color: var(--green-deep); border: 0.5px solid rgba(42,97,69,.2); }
+  .tag-amber  { background: var(--amber-light); color: var(--amber); border: 0.5px solid rgba(184,113,26,.2); }
+  .tag-gray   { background: var(--cream-dark); color: var(--ink-mid); border: 0.5px solid var(--border); }
+  .tag-blue   { background: #E8EEF8; color: #2C4E8A; border: 0.5px solid rgba(44,78,138,.2); }
+  .tag-fish   { background: #E0F0F8; color: #1A5272; border: 0.5px solid rgba(26,82,114,.25); }
 
-  /* PRINT */
-  @media print {
-    body { background: white; font-size: 12px; }
-    .progress-bar { display: none; }
-    .cat-header { cursor: default; }
-    .category.collapsed .cat-body { display: block !important; }
-    .item { break-inside: avoid; }
+  /* FISH DAY BANNER */
+  .fish-banner {
+    background: linear-gradient(135deg, #E0F0F8 0%, #CCE8F4 100%);
+    border: 0.5px solid rgba(26,82,114,.2);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .fish-banner-icon { font-size: 18px; }
+  .fish-banner-text { font-size: 12px; color: #1A5272; line-height: 1.4; }
+  .fish-banner-text strong { font-weight: 600; }
+
+  /* DAILY TOTALS */
+  .daily-totals {
+    margin-top: 14px;
+    background: var(--green-faint);
+    border: 0.5px solid rgba(42,97,69,.18);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+  }
+  .totals-label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 10px;
+  }
+  .totals-bars { display: flex; flex-direction: column; gap: 7px; }
+  .tbar-row { display: flex; align-items: center; gap: 8px; }
+  .tbar-name {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    color: var(--ink-mid);
+    min-width: 72px;
+  }
+  .tbar-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(42,97,69,.12);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .tbar-fill { height: 100%; border-radius: 3px; }
+  .tbar-val {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    color: var(--ink-mid);
+    min-width: 38px;
+    text-align: right;
+  }
+
+  /* LEGEND */
+  .legend {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    color: var(--ink-mid);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
   }
 </style>
 </head>
@@ -323,556 +380,357 @@
 <div class="header">
   <div class="header-top">
     <div>
-      <div class="header-eyebrow">Plan Keto Colombiano</div>
-      <div class="header-title">Lista de Mercado<br>2 Semanas</div>
+      <div class="header-title">
+        <span>Plan cetogénico colombiano</span>
+        Dieta Keto Semanal
+      </div>
     </div>
-    <div class="header-meta">
-      <div class="hbadge">Hígado graso gr.3</div>
-      <div class="hbadge">Atorvastatina</div>
-      <div class="hbadge">14 días exactos</div>
-    </div>
-  </div>
-  <div class="header-stats">
-    <div class="hstat">
-      <div class="hstat-val" id="total-items">—</div>
-      <div class="hstat-label">Productos</div>
-    </div>
-    <div class="hstat-sep"></div>
-    <div class="hstat">
-      <div class="hstat-val">7</div>
-      <div class="hstat-label">Categorías</div>
-    </div>
-    <div class="hstat-sep"></div>
-    <div class="hstat">
-      <div class="hstat-val">2×</div>
-      <div class="hstat-label">Semanas cubiertas</div>
+    <div class="header-badges">
+      <div class="header-badge hl">Hígado graso gr.3</div>
+      <div class="header-badge">~1850 kcal/día</div>
+      <div class="header-badge">≤ 20g carbos</div>
     </div>
   </div>
+  <div class="day-tabs" id="dayTabs"></div>
 </div>
 
-<div class="progress-bar">
-  <div class="pb-track"><div class="pb-fill" id="pb-fill"></div></div>
-  <div class="pb-label"><span id="checked-count">0</span> listos</div>
-</div>
-
-<div class="content">
-
-  <!-- CARNES -->
-  <div class="category" id="cat-carnes">
-    <div class="cat-header" onclick="toggle('cat-carnes')">
-      <div class="cat-icon" style="background:#FFF0E8">🥩</div>
-      <div>
-        <div class="cat-title">Carnes y aves</div>
-        <div class="cat-sub">Cortes magros — base de proteína</div>
-      </div>
-      <div class="cat-count" id="cc-carnes"></div>
-      <div class="cat-arrow">▾</div>
-    </div>
-    <div class="cat-body">
-      <div class="section-sep">Pollo</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Pechuga de pollo</div>
-          <div class="item-note">Sin hueso, sin piel. Lunes, miércoles (cena fría), jueves, viernes y sábado.</div>
-          <div class="item-tags"><span class="itag itag-liver">Proteína magra</span></div>
-        </div>
-        <div class="item-qty">2 kg<span class="item-unit">filetes o entera</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Muslos de pollo</div>
-          <div class="item-note">Sin piel. 2 muslos el martes + 2 el domingo, por semana.</div>
-          <div class="item-tags"><span class="itag itag-liver">MUFA natural</span></div>
-        </div>
-        <div class="item-qty">1.2 kg<span class="item-unit">≈ 8 muslos</span></div>
-      </div>
-      <div class="section-sep">Cerdo</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Lomo de cerdo</div>
-          <div class="item-note">Corte magro, no tocino ni costilla. Lunes, jueves y sábado (cena).</div>
-          <div class="item-tags"><span class="itag itag-warn">Solo lomo, no chuleta grasosa</span></div>
-        </div>
-        <div class="item-qty">1 kg<span class="item-unit">filete</span></div>
-      </div>
-      <div class="section-sep">Res</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Lomo de res</div>
-          <div class="item-note">Corte magro: lomo fino, solomillo o lomo de aguja. Martes, viernes (cena) y domingo (almuerzo).</div>
-          <div class="item-tags"><span class="itag itag-warn">Corte magro — nada de grasa visible</span></div>
-        </div>
-        <div class="item-qty">1 kg<span class="item-unit">filete</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PESCADO -->
-  <div class="category" id="cat-pescado">
-    <div class="cat-header" onclick="toggle('cat-pescado')">
-      <div class="cat-icon" style="background:#E8F4FB">🐟</div>
-      <div>
-        <div class="cat-title">Pescado</div>
-        <div class="cat-sub">Solo una vez por semana — miércoles almuerzo</div>
-      </div>
-      <div class="cat-count" id="cc-pescado"></div>
-      <div class="cat-arrow">▾</div>
-    </div>
-    <div class="cat-body">
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Filete de salmón</div>
-          <div class="item-note">200g por semana × 2 semanas. Preferir salmón Atlántico fresco o congelado sin marinado. El de mayor omega-3 disponible en Colombia.</div>
-          <div class="item-tags"><span class="itag itag-fish">Omega-3 DHA/EPA</span><span class="itag itag-liver">Antiinflamatorio hepático</span></div>
-        </div>
-        <div class="item-qty">400 g<span class="item-unit">2 filetes grandes</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HUEVOS Y LÁCTEOS -->
-  <div class="category" id="cat-huevos">
-    <div class="cat-header" onclick="toggle('cat-huevos')">
-      <div class="cat-icon" style="background:#FDF5E0">🥚</div>
-      <div>
-        <div class="cat-title">Huevos y lácteos</div>
-        <div class="cat-sub">Los huevos son la columna vertebral de cada desayuno</div>
-      </div>
-      <div class="cat-count" id="cc-huevos"></div>
-      <div class="cat-arrow">▾</div>
-    </div>
-    <div class="cat-body">
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Huevos</div>
-          <div class="item-note">3 huevos diarios en desayuno + 2 extra el jueves (snack) = 23/semana. Con margen de seguridad: 25/semana × 2 = 50.</div>
-          <div class="item-tags"><span class="itag itag-liver">Colina — protector hepático clave</span></div>
-        </div>
-        <div class="item-qty">50 und<span class="item-unit">≈ 2 cubetas × 30</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Queso campesino</div>
-          <div class="item-note">Martes desayuno (30g) + viernes desayuno (20g) + viernes almuerzo gratinado (20g) = 70g/semana.</div>
-          <div class="item-tags"><span class="itag itag-warn">Moderado — no exceder</span></div>
-        </div>
-        <div class="item-qty">200 g<span class="item-unit">bloque fresco</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Crema de leche</div>
-          <div class="item-note">Solo viernes almuerzo (1 cucharada). Una sola vez por semana, muy poca cantidad. La caja más pequeña disponible.</div>
-          <div class="item-tags"><span class="itag itag-warn">1 cda por semana — no más</span></div>
-        </div>
-        <div class="item-qty">200 ml<span class="item-unit">1 caja pequeña</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VERDURAS -->
-  <div class="category" id="cat-verduras">
-    <div class="cat-header" onclick="toggle('cat-verduras')">
-      <div class="cat-icon" style="background:#EAF5EC">🥦</div>
-      <div>
-        <div class="cat-title">Frutas y verduras</div>
-        <div class="cat-sub">Todas bajas en carbs — base de las ensaladas y acompañamientos</div>
-      </div>
-      <div class="cat-count" id="cc-verduras"></div>
-      <div class="cat-arrow">▾</div>
-    </div>
-    <div class="cat-body">
-      <div class="section-sep">Grasas vegetales</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Aguacate Hass</div>
-          <div class="item-note">Aparece en casi todos los días: ½ aguacate en desayuno o snack o ensalada. ~5 aguacates/semana. Comprar en distintos estados de madurez para que vayan madurando.</div>
-          <div class="item-tags"><span class="itag itag-liver">MUFA — protector hepático</span><span class="itag itag-liver">Potasio</span></div>
-        </div>
-        <div class="item-qty">10 und<span class="item-unit">medianos-grandes</span></div>
-      </div>
-      <div class="section-sep">Verduras de hoja</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Espinaca</div>
-          <div class="item-note">Lunes y jueves (desayuno), viernes (desayuno), domingo (cena). ~80g por porción × 4 usos/semana.</div>
-          <div class="item-tags"><span class="itag itag-liver">Hierro y folato</span></div>
-        </div>
-        <div class="item-qty">700 g<span class="item-unit">3 bolsas de 250g</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Lechuga (romana o batavia)</div>
-          <div class="item-note">Base de ensaladas en casi todos los almuerzos y cenas. Lunes, miércoles, jueves, viernes, sábado, domingo.</div>
-        </div>
-        <div class="item-qty">4 und<span class="item-unit">medianas</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Acelga</div>
-          <div class="item-note">Jueves cena solamente. 1 manojo por semana.</div>
-        </div>
-        <div class="item-qty">2 manojos<span class="item-unit">1 por semana</span></div>
-      </div>
-      <div class="section-sep">Crucíferas</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Brócoli</div>
-          <div class="item-note">Martes almuerzo, miércoles almuerzo (con coliflor), viernes almuerzo (gratinado). ~150g por porción.</div>
-        </div>
-        <div class="item-qty">2 cabezas<span class="item-unit">medianas ≈ 900g</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Coliflor</div>
-          <div class="item-note">Lunes cena, miércoles almuerzo, viernes cena, domingo cena. 4 porciones × ~150g = 600g/semana. La más versátil del plan.</div>
-        </div>
-        <div class="item-qty">2 cabezas<span class="item-unit">medianas ≈ 1.2 kg</span></div>
-      </div>
-      <div class="section-sep">Otras verduras</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Pepino cohombro</div>
-          <div class="item-note">Aparece en ensaladas de lunes (almuerzo), martes (cena), miércoles (cena), sábado (almuerzo), domingo (almuerzo). ~5 pepinos/semana.</div>
-        </div>
-        <div class="item-qty">10 und<span class="item-unit">medianos</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Champiñones</div>
-          <div class="item-note">Martes desayuno (omelet), jueves almuerzo (portobello), domingo almuerzo (portobello). ~100g por uso.</div>
-        </div>
-        <div class="item-qty">600 g<span class="item-unit">3 bandejas de 200g</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Espárragos</div>
-          <div class="item-note">Martes cena y sábado cena. 1 manojo (~200g) por semana.</div>
-          <div class="item-tags"><span class="itag itag-liver">Ácido fólico</span></div>
-        </div>
-        <div class="item-qty">3 manojos<span class="item-unit">≈ 600g total</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Apio</div>
-          <div class="item-note">Martes almuerzo (ensalada de apio), viernes cena (tallos), sábado almuerzo, domingo almuerzo. 1 rama grande por semana.</div>
-        </div>
-        <div class="item-qty">2 ramas<span class="item-unit">1 por semana</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Pimentón (rojo y verde)</div>
-          <div class="item-note">Jueves cena (rojo y verde salteados), domingo almuerzo (verde en ensalada). ½ pimentón por uso.</div>
-          <div class="item-tags"><span class="itag itag-liver">Vitamina C</span></div>
-        </div>
-        <div class="item-qty">4 und<span class="item-unit">2 rojos + 2 verdes</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Rábanos</div>
-          <div class="item-note">Lunes cena (ensalada), jueves almuerzo (ensalada), sábado cena (ensalada). 1 atado por semana.</div>
-        </div>
-        <div class="item-qty">2 atados<span class="item-unit">1 por semana</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Tomate cherry</div>
-          <div class="item-note">Lunes almuerzo (5 uds) y domingo desayuno (5 uds a la plancha). 10 unidades por semana.</div>
-          <div class="item-tags"><span class="itag itag-liver">Licopeno antioxidante</span></div>
-        </div>
-        <div class="item-qty">2 bandejas<span class="item-unit">≈ 300g total</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Cebollín</div>
-          <div class="item-note">Lunes almuerzo (ensalada), sábado desayuno, domingo almuerzo. 1 manojo por semana.</div>
-        </div>
-        <div class="item-qty">2 manojos<span class="item-unit">1 por semana</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Limón</div>
-          <div class="item-note">Usado a diario en aliños, aguacate y marinadas. ~1 limón por día.</div>
-        </div>
-        <div class="item-qty">20 und<span class="item-unit">≈ 10/semana</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Ajo</div>
-          <div class="item-note">Presente en casi todas las preparaciones saladas. 2 cabezas por semana.</div>
-        </div>
-        <div class="item-qty">4 cabezas<span class="item-unit">2 por semana</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- NUECES -->
-  <div class="category" id="cat-nueces">
-    <div class="cat-header" onclick="toggle('cat-nueces')">
-      <div class="cat-icon" style="background:#F5EFE0">🌰</div>
-      <div>
-        <div class="cat-title">Nueces y semillas</div>
-        <div class="cat-sub">Solo para snacks — máx. 30g/día</div>
-      </div>
-      <div class="cat-count" id="cc-nueces"></div>
-      <div class="cat-arrow">▾</div>
-    </div>
-    <div class="cat-body">
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Almendras naturales (sin sal)</div>
-          <div class="item-note">Snack de lunes y miércoles. 20 almendras (~28g) por porción × 2 días/semana = 56g/semana. Comprar sin tostar, sin sal añadida.</div>
-          <div class="item-tags"><span class="itag itag-liver">Vitamina E y magnesio</span></div>
-        </div>
-        <div class="item-qty">150 g<span class="item-unit">1 bolsa</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Nueces de nogal</div>
-          <div class="item-note">Snack de viernes y sábado. 20 nueces (~28g) por porción × 2 días/semana = 56g/semana. Las mejores en omega-3 vegetal.</div>
-          <div class="item-tags"><span class="itag itag-fish">Omega-3 ALA</span><span class="itag itag-liver">Polifenoles</span></div>
-        </div>
-        <div class="item-qty">150 g<span class="item-unit">1 bolsa</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DESPENSA -->
-  <div class="category" id="cat-despensa">
-    <div class="cat-header" onclick="toggle('cat-despensa')">
-      <div class="cat-icon" style="background:#F0EBF8">🫙</div>
-      <div>
-        <div class="cat-title">Despensa y condimentos</div>
-        <div class="cat-sub">Aceites, salsas y especias base del plan</div>
-      </div>
-      <div class="cat-count" id="cc-despensa"></div>
-      <div class="cat-arrow">▾</div>
-    </div>
-    <div class="cat-body">
-      <div class="section-sep">Aceites</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Aceite de oliva extra virgen</div>
-          <div class="item-note">La grasa principal de todo el plan. ~2 cucharadas por comida, 3 comidas/día = ~30 ml/día × 14 días = 420 ml mínimo. Comprar la botella más grande disponible.</div>
-          <div class="item-tags"><span class="itag itag-liver">MUFA — protector hepático</span><span class="itag itag-crit">No sustituir por otros aceites</span></div>
-        </div>
-        <div class="item-qty">1 litro<span class="item-unit">1 botella grande</span></div>
-      </div>
-      <div class="section-sep">Condimentos</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Aceitunas verdes (en frasco)</div>
-          <div class="item-note">Miércoles cena: 10 aceitunas verdes. Por favor revisar que no tengan azúcar añadida en la etiqueta.</div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">≈ 200g</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Aceitunas negras (en frasco)</div>
-          <div class="item-note">Sábado almuerzo: 10 aceitunas negras en ensalada grande.</div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">≈ 200g</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Mostaza dijon (sin azúcar)</div>
-          <div class="item-note">Marinada del lomo de cerdo del lunes. Revisar etiqueta: 0g azúcar. La mayoría de las mostazas dijon son Keto-friendly.</div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">pequeño</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Vinagre de manzana</div>
-          <div class="item-note">Aliño de la cena del miércoles (ensalada de pollo frío). 1 botella alcanza para varias semanas.</div>
-        </div>
-        <div class="item-qty">1 botella<span class="item-unit">250–500 ml</span></div>
-      </div>
-      <div class="section-sep">Especias secas</div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Cúrcuma en polvo</div>
-          <div class="item-note">Lunes y viernes cena (coliflor). Potente antiinflamatorio — muy beneficioso para el hígado graso.</div>
-          <div class="item-tags"><span class="itag itag-liver">Antiinflamatorio hepático</span></div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">50–100g</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Orégano seco</div>
-          <div class="item-note">Aliño de ensaladas del sábado y marinadas. Revisar que sea solo orégano, sin mezclas con sal o MSG.</div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">pequeño</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Tomillo seco</div>
-          <div class="item-note">Pollo horneado del jueves y domingo.</div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">pequeño</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Romero seco (o fresco)</div>
-          <div class="item-note">Lomo de res del martes y lomo de cerdo del sábado.</div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">pequeño</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Eneldo seco</div>
-          <div class="item-note">Únicamente para el salmón del miércoles. Si conseguís fresco, mejor.</div>
-          <div class="item-tags"><span class="itag itag-fish">Solo para el salmón</span></div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">pequeño</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Comino en polvo</div>
-          <div class="item-note">Sazonador del pollo a la plancha del lunes. Esencial en el contexto colombiano.</div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">el que ya tengas</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Pimienta negra molida</div>
-          <div class="item-note">Uso diario en casi todos los platos proteicos.</div>
-        </div>
-        <div class="item-qty">1 frasco<span class="item-unit">el que ya tengas</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Sal rosada del Himalaya</div>
-          <div class="item-note">Recomendada para esta dieta por su contenido en minerales (potasio, magnesio). En Keto se pierde más sodio — no restringir la sal.</div>
-          <div class="item-tags"><span class="itag itag-liver">Electrolitos — importante en Keto</span></div>
-        </div>
-        <div class="item-qty">1 bolsa<span class="item-unit">200–500g</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BEBIDAS -->
-  <div class="category" id="cat-bebidas">
-    <div class="cat-header" onclick="toggle('cat-bebidas')">
-      <div class="cat-icon" style="background:#E8F4FB">☕</div>
-      <div>
-        <div class="cat-title">Bebidas</div>
-        <div class="cat-sub">Agua y café negro — nada más</div>
-      </div>
-      <div class="cat-count" id="cc-bebidas"></div>
-      <div class="cat-arrow">▾</div>
-    </div>
-    <div class="cat-body">
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Café de grano o molido (sin azúcar)</div>
-          <div class="item-note">Desayuno de cada día. Café colombiano, negro, sin azúcar ni leche. Café de grano preferido por su menor acidez.</div>
-          <div class="item-tags"><span class="itag itag-liver">Estudios muestran que el café protege el hígado</span></div>
-        </div>
-        <div class="item-qty">250 g<span class="item-unit">molido o en grano</span></div>
-      </div>
-      <div class="item" onclick="check(this)">
-        <div class="cb"></div>
-        <div class="item-info">
-          <div class="item-name">Agua (si no tomás del grifo)</div>
-          <div class="item-note">Mínimo 2.5L por día en Keto. Las primeras 2 semanas el cuerpo pierde más agua al agotar el glucógeno.</div>
-          <div class="item-tags"><span class="itag itag-crit">2.5L/día mínimo — no negociable</span></div>
-        </div>
-        <div class="item-qty">según<span class="item-unit">necesidad</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- NOTA FINAL -->
-  <div class="note-card">
-    <div class="note-title">Notas de compra importantes</div>
-    <div class="note-list">
-      <div class="note-item"><span class="note-dot">—</span><span>Las carnes se pueden porcionar y congelar al llegar a casa, organizadas por día de consumo.</span></div>
-      <div class="note-item"><span class="note-dot">—</span><span>El salmón se compra en 2 filetes separados: uno para la semana 1, uno para la semana 2. Congelar el de semana 2.</span></div>
-      <div class="note-item"><span class="note-dot">—</span><span>Los aguacates: comprar 5 maduros + 5 verdes para que maduren durante la semana. Repetir en semana 2.</span></div>
-      <div class="note-item"><span class="note-dot">—</span><span>Verduras de hoja (espinaca, lechuga, acelga): comprar en dos tandas — semana 1 y semana 2 por separado, para que no se dañen.</span></div>
-      <div class="note-item"><span class="note-dot">—</span><span>Revisar siempre las etiquetas de aceitunas, mostaza y cualquier producto empacado: 0g de azúcar añadida.</span></div>
-      <div class="note-item"><span class="note-dot">—</span><span>No comprar jugos, frutas dulces, arepa, pan ni ningún producto con harina aunque diga "integral" o "light".</span></div>
-    </div>
-  </div>
-
-</div>
+<div class="main" id="mainContent"></div>
 
 <script>
-const cats = ['carnes','pescado','huevos','verduras','nueces','despensa','bebidas'];
-let total = 0;
+const days = [
+  {
+    name: 'Lunes',
+    num: 'L',
+    kcal: 1840, carbs: 17, protein: 112, fat: 133,
+    fat_pct: 65, protein_pct: 24, carb_pct: 4,
+    meals: [
+      {
+        type: 'Desayuno', icon: '☀️', cls: 'icon-break', kcal: 420,
+        name: 'Huevos revueltos con espinaca y aguacate',
+        desc: '3 huevos enteros revueltos en aceite de oliva con espinaca salteada. Acompañados de ½ aguacate en rodajas con sal y limón. Café negro sin azúcar.',
+        tags: ['tag-green Colina para el hígado', 'tag-green MUFA del aguacate', 'tag-gray 3g carbs netos']
+      },
+      {
+        type: 'Almuerzo', icon: '🌿', cls: 'icon-lunch', kcal: 560,
+        name: 'Pechuga de pollo a la plancha con ensalada completa',
+        desc: '180g pechuga de pollo sazonada con ajo, sal y comino, a la plancha con aceite de oliva. Ensalada de lechuga, pepino, tomate cherry (5 uds) y cebollín, aliñada con aceite de oliva extra virgen y limón.',
+        tags: ['tag-green Proteína magra', 'tag-amber ½ aguacate como extra', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Cena', icon: '🌙', cls: 'icon-dinner', kcal: 480,
+        name: 'Lomo de cerdo al horno con coliflor salteada',
+        desc: '160g lomo de cerdo marinado en mostaza y especias, horneado. Coliflor en floretes salteada en aceite de oliva con ajo y cúrcuma. Ensalada de rábanos con vinagre y aceite.',
+        tags: ['tag-green Corte magro', 'tag-amber Cúrcuma antiinflamatoria', 'tag-gray 4g carbs netos']
+      },
+      {
+        type: 'Snack (opcional)', icon: '🌰', cls: 'icon-snack', kcal: 170,
+        name: '20 almendras naturales',
+        desc: 'Sin sal añadida. Ricas en vitamina E, magnesio y grasas monoinsaturadas. Consumir si hay sensación de hambre entre comidas.',
+        tags: ['tag-gray 3g carbs netos', 'tag-green Magnesio']
+      }
+    ]
+  },
+  {
+    name: 'Martes',
+    num: 'Ma',
+    kcal: 1860, carbs: 16, protein: 115, fat: 135,
+    fat_pct: 65, protein_pct: 25, carb_pct: 3,
+    meals: [
+      {
+        type: 'Desayuno', icon: '☀️', cls: 'icon-break', kcal: 430,
+        name: 'Omelet de champiñones con queso campesino',
+        desc: '3 huevos batidos formando omelet en aceite de oliva, relleno de champiñones salteados y 30g de queso campesino desmenuzado. Café negro sin azúcar.',
+        tags: ['tag-green Colina', 'tag-gray 2g carbs netos', 'tag-amber Calcio']
+      },
+      {
+        type: 'Almuerzo', icon: '🌿', cls: 'icon-lunch', kcal: 580,
+        name: 'Muslos de pollo al horno con brócoli y aguacate',
+        desc: '2 muslos de pollo sin piel horneados con ajo, pimentón y aceite de oliva. Brócoli al vapor con sal y aceite. ½ aguacate en rodajas. Ensalada de apio con limón.',
+        tags: ['tag-green Proteína con hueso', 'tag-green MUFA', 'tag-gray 6g carbs netos']
+      },
+      {
+        type: 'Cena', icon: '🌙', cls: 'icon-dinner', kcal: 490,
+        name: 'Lomo de res a la plancha con espárragos',
+        desc: '150g lomo de res (corte magro) sellado en aceite de oliva con sal gruesa y romero. Espárragos salteados en aceite de oliva con ajo. Pepino en rodajas con sal y limón.',
+        tags: ['tag-green Hierro', 'tag-amber Bajo en saturadas', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Snack (opcional)', icon: '🥑', cls: 'icon-snack', kcal: 180,
+        name: '½ aguacate con sal rosada y limón',
+        desc: 'Una mitad de aguacate Hass maduro con sal rosada del Himalaya y jugo de limón. Fuente de potasio, esencial en Keto para evitar calambres.',
+        tags: ['tag-green Potasio', 'tag-green MUFA', 'tag-gray 2g carbs netos']
+      }
+    ]
+  },
+  {
+    name: 'Miércoles',
+    num: 'Mi',
+    fish: true,
+    kcal: 1820, carbs: 15, protein: 118, fat: 129,
+    fat_pct: 64, protein_pct: 26, carb_pct: 3,
+    meals: [
+      {
+        type: 'Desayuno', icon: '☀️', cls: 'icon-break', kcal: 360,
+        name: '3 huevos duros con aguacate',
+        desc: '3 huevos cocidos duros, acompañados de ½ aguacate con sal y limón. Desayuno ligero para dejar espacio al almuerzo especial. Café negro.',
+        tags: ['tag-green Colina', 'tag-gray 2g carbs netos']
+      },
+      {
+        type: 'Almuerzo', icon: '🌿', cls: 'icon-lunch', kcal: 590,
+        name: 'Salmón al horno con brócoli y coliflor',
+        desc: '200g filete de salmón horneado con aceite de oliva, limón, eneldo y ajo. Brócoli y coliflor al vapor con sal. Ensalada verde con aceite de oliva extra virgen.',
+        tags: ['tag-fish Omega-3 — hígado ✓', 'tag-fish Día de pescado', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Cena', icon: '🌙', cls: 'icon-dinner', kcal: 490,
+        name: 'Ensalada de pollo con aceitunas y aguacate',
+        desc: '150g pechuga de pollo a la plancha fría en tiras sobre cama de lechuga, pepino, aceitunas verdes (10 uds), ½ aguacate en cubos. Aliño de aceite de oliva y vinagre de manzana.',
+        tags: ['tag-green MUFA del aceitunas', 'tag-green Proteína magra', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Snack (opcional)', icon: '🌰', cls: 'icon-snack', kcal: 160,
+        name: '20 almendras naturales',
+        desc: 'Sin sal añadida. Ideal tras el almuerzo de pescado para completar los lípidos saludables del día.',
+        tags: ['tag-green Vitamina E', 'tag-gray 3g carbs netos']
+      }
+    ]
+  },
+  {
+    name: 'Jueves',
+    num: 'J',
+    kcal: 1850, carbs: 18, protein: 110, fat: 136,
+    fat_pct: 66, protein_pct: 24, carb_pct: 4,
+    meals: [
+      {
+        type: 'Desayuno', icon: '☀️', cls: 'icon-break', kcal: 410,
+        name: 'Huevos pochados sobre espinaca salteada',
+        desc: '3 huevos pochados servidos sobre cama de espinaca salteada en aceite de oliva con ajo. ½ aguacate al lado. Café negro.',
+        tags: ['tag-green Colina', 'tag-green Hierro de espinaca', 'tag-gray 3g carbs netos']
+      },
+      {
+        type: 'Almuerzo', icon: '🌿', cls: 'icon-lunch', kcal: 570,
+        name: 'Pollo horneado con champiñones y ensalada de rábanos',
+        desc: '180g pechuga de pollo horneada con hierbas (orégano, tomillo, ajo). Champiñones portobello salteados en aceite de oliva. Ensalada de rábanos y lechuga.',
+        tags: ['tag-green Proteína magra', 'tag-amber Bajo en sat.', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Cena', icon: '🌙', cls: 'icon-dinner', kcal: 490,
+        name: 'Lomo de cerdo con pimentón y acelga',
+        desc: '160g lomo de cerdo magro a la plancha con aceite de oliva. Pimentón rojo y verde salteados. Acelga salteada con ajo. Todo en aceite de oliva.',
+        tags: ['tag-amber Vitamina C del pimentón', 'tag-green MUFA', 'tag-gray 6g carbs netos']
+      },
+      {
+        type: 'Snack (opcional)', icon: '🥚', cls: 'icon-snack', kcal: 150,
+        name: '2 huevos duros',
+        desc: 'Snack proteico rápido. Rico en colina, clave para el transporte de grasa fuera del hígado. Con sal y una pizca de pimienta.',
+        tags: ['tag-green Colina', 'tag-gray 0g carbs netos']
+      }
+    ]
+  },
+  {
+    name: 'Viernes',
+    num: 'V',
+    kcal: 1870, carbs: 17, protein: 114, fat: 137,
+    fat_pct: 66, protein_pct: 24, carb_pct: 4,
+    meals: [
+      {
+        type: 'Desayuno', icon: '☀️', cls: 'icon-break', kcal: 430,
+        name: 'Tortilla de espinaca con queso campesino',
+        desc: '3 huevos batidos con espinaca fresca picada y 20g queso campesino, cocinados en sartén con aceite de oliva. Café negro.',
+        tags: ['tag-green Colina', 'tag-amber Calcio', 'tag-gray 2g carbs netos']
+      },
+      {
+        type: 'Almuerzo', icon: '🌿', cls: 'icon-lunch', kcal: 590,
+        name: 'Pollo gratinado con brócoli y ensalada verde',
+        desc: '180g pechuga de pollo horneada con poca crema de leche (1 cda) y queso campesino rallado encima (20g), para gratinar. Brócoli al vapor. Ensalada de lechuga, pepino y cebollín con aceite de oliva.',
+        tags: ['tag-amber Crema: 1 cdita solo', 'tag-green Proteína', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Cena', icon: '🌙', cls: 'icon-dinner', kcal: 490,
+        name: 'Lomo de res con coliflor salteada y apio',
+        desc: '150g lomo de res a la plancha en aceite de oliva. Coliflor salteada con ajo y cúrcuma. Tallos de apio con sal como acompañamiento crujiente.',
+        tags: ['tag-green Hierro y zinc', 'tag-amber Cúrcuma', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Snack (opcional)', icon: '🥑', cls: 'icon-snack', kcal: 190,
+        name: '½ aguacate con sal y nueces de nogal (10 uds)',
+        desc: 'Combinación excelente: MUFA del aguacate + omega-3 vegetal de las nueces. Ideal fin de semana cuando el tiempo libre puede generar más hambre.',
+        tags: ['tag-green Omega-3 vegetal', 'tag-green MUFA', 'tag-gray 3g carbs netos']
+      }
+    ]
+  },
+  {
+    name: 'Sábado',
+    num: 'S',
+    kcal: 1880, carbs: 18, protein: 113, fat: 139,
+    fat_pct: 66, protein_pct: 24, carb_pct: 4,
+    meals: [
+      {
+        type: 'Desayuno', icon: '☀️', cls: 'icon-break', kcal: 440,
+        name: 'Huevos revueltos con aguacate y cebollín',
+        desc: '3 huevos revueltos en aceite de oliva con cebollín picado. ½ aguacate en rodajas. Café negro. Desayuno más relajado para el fin de semana, sin apuros.',
+        tags: ['tag-green Colina', 'tag-green MUFA', 'tag-gray 3g carbs netos']
+      },
+      {
+        type: 'Almuerzo', icon: '🌿', cls: 'icon-lunch', kcal: 600,
+        name: 'Pechuga de pollo con ensalada grande y aceitunas',
+        desc: '200g pechuga de pollo a la plancha. Ensalada abundante: lechuga, apio, pepino, aceitunas negras (10 uds) y ½ aguacate. Aliñada con aceite de oliva extra virgen, limón y orégano. El "almuerzo de sábado" bien hecho.',
+        tags: ['tag-green MUFA aceituna+aguacate', 'tag-green Proteína', 'tag-gray 6g carbs netos']
+      },
+      {
+        type: 'Cena', icon: '🌙', cls: 'icon-dinner', kcal: 490,
+        name: 'Lomo de cerdo asado con espárragos al horno',
+        desc: '160g lomo de cerdo magro horneado con romero y ajo. Espárragos horneados con aceite de oliva y sal gruesa. Ensalada de rábanos.',
+        tags: ['tag-green Corte magro', 'tag-amber Ácido fólico espárragos', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Snack (opcional)', icon: '🌰', cls: 'icon-snack', kcal: 185,
+        name: '20 nueces de nogal',
+        desc: 'Las nueces de nogal son las mejores del grupo: ricas en omega-3 ALA, polifenoles y vitamina E. Apoyan la salud hepática y cardiovascular.',
+        tags: ['tag-green Omega-3 ALA', 'tag-green Polifenoles', 'tag-gray 3g carbs netos']
+      }
+    ]
+  },
+  {
+    name: 'Domingo',
+    num: 'D',
+    kcal: 1850, carbs: 17, protein: 116, fat: 134,
+    fat_pct: 65, protein_pct: 25, carb_pct: 4,
+    meals: [
+      {
+        type: 'Desayuno', icon: '☀️', cls: 'icon-break', kcal: 430,
+        name: 'Huevos a la plancha con tomate cherry y aguacate',
+        desc: '3 huevos fritos (poco aceite de oliva, no sumergidos). 5 tomates cherry a la plancha. ½ aguacate. Café negro. Desayuno de domingo sin salirte de Keto.',
+        tags: ['tag-green Colina', 'tag-amber Licopeno tomate', 'tag-gray 5g carbs netos']
+      },
+      {
+        type: 'Almuerzo', icon: '🌿', cls: 'icon-lunch', kcal: 600,
+        name: 'Lomo de res a la parrilla con champiñones y ensalada grande',
+        desc: '180g lomo de res asado/parrilla con aceite de oliva y hierbas. Champiñones portobello a la parrilla. Ensalada grande de lechuga, pepino, apio, pimentón verde. El "asado de domingo" adaptado a Keto.',
+        tags: ['tag-green Proteína de calidad', 'tag-green Zinc y hierro', 'tag-gray 6g carbs netos']
+      },
+      {
+        type: 'Cena', icon: '🌙', cls: 'icon-dinner', kcal: 480,
+        name: 'Muslos de pollo al horno con coliflor y espinaca',
+        desc: '2 muslos de pollo sin piel al horno con ajo y aceite de oliva. Coliflor en floretes horneada. Espinaca salteada con ajo en aceite de oliva. Cena ligera para terminar la semana.',
+        tags: ['tag-green Proteína variada', 'tag-green MUFA', 'tag-gray 4g carbs netos']
+      },
+      {
+        type: 'Snack (opcional)', icon: '🥑', cls: 'icon-snack', kcal: 160,
+        name: '½ aguacate con sal rosada',
+        desc: 'Cierre de la semana con el alimento estrella de la dieta. El aguacate Hass colombiano es de los mejores del mundo — aprovéchalo.',
+        tags: ['tag-green MUFA', 'tag-green Potasio', 'tag-gray 2g carbs netos']
+      }
+    ]
+  }
+];
 
-cats.forEach(id => {
-  const items = document.querySelectorAll(`#cat-${id} .item`);
-  total += items.length;
-  updateCount(id);
+const tabs = document.getElementById('dayTabs');
+const main = document.getElementById('mainContent');
+
+days.forEach((day, i) => {
+  // Tab
+  const btn = document.createElement('button');
+  btn.className = 'day-tab' + (day.fish ? ' fish-day' : '') + (i === 0 ? ' active' : '');
+  btn.innerHTML = `<span class="day-num">${day.num}</span>${day.name}`;
+  btn.onclick = () => {
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + i).classList.add('active');
+  };
+  tabs.appendChild(btn);
+
+  // Panel
+  const panel = document.createElement('div');
+  panel.className = 'day-panel' + (i === 0 ? ' active' : '');
+  panel.id = 'panel-' + i;
+
+  let fishBanner = day.fish ? `
+    <div class="fish-banner">
+      <span class="fish-banner-icon">🐟</span>
+      <div class="fish-banner-text"><strong>Día del pescado</strong> — Salmón rico en omega-3, con efecto antiinflamatorio directo sobre el hígado graso. La única vez en la semana.</div>
+    </div>` : '';
+
+  const mealsHTML = day.meals.map(m => {
+    const tagsHTML = m.tags.map(t => {
+      const [cls, ...words] = t.split(' ');
+      return `<span class="tag ${cls}">${words.join(' ')}</span>`;
+    }).join('');
+    return `
+      <div class="meal-card">
+        <div class="meal-header">
+          <div class="meal-icon ${m.cls}">${m.icon}</div>
+          <span class="meal-type">${m.type}</span>
+          <span class="meal-kcal">~${m.kcal} kcal</span>
+        </div>
+        <div class="meal-body">
+          <div class="meal-name">${m.name}</div>
+          <div class="meal-desc">${m.desc}</div>
+          <div class="meal-tags">${tagsHTML}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div class="day-intro">
+      <div>
+        <div class="day-intro-name">${day.name}</div>
+        <div class="day-intro-sub">Plan cetogénico — contexto colombiano</div>
+      </div>
+      <div class="macros-pill">
+        <div class="mpill">
+          <div class="mpill-val">${day.kcal}</div>
+          <div class="mpill-key">kcal</div>
+        </div>
+        <div class="mpill-sep"></div>
+        <div class="mpill">
+          <div class="mpill-val">${day.carbs}g</div>
+          <div class="mpill-key">carbs</div>
+        </div>
+        <div class="mpill-sep"></div>
+        <div class="mpill">
+          <div class="mpill-val">${day.protein}g</div>
+          <div class="mpill-key">proteína</div>
+        </div>
+        <div class="mpill-sep"></div>
+        <div class="mpill">
+          <div class="mpill-val">${day.fat}g</div>
+          <div class="mpill-key">grasa</div>
+        </div>
+      </div>
+    </div>
+    ${fishBanner}
+    <div class="meals">${mealsHTML}</div>
+    <div class="daily-totals">
+      <div class="totals-label">Distribución calórica del día</div>
+      <div class="totals-bars">
+        <div class="tbar-row">
+          <span class="tbar-name">Grasa</span>
+          <div class="tbar-track"><div class="tbar-fill" style="width:${day.fat_pct}%;background:#B8711A"></div></div>
+          <span class="tbar-val">${day.fat_pct}%</span>
+        </div>
+        <div class="tbar-row">
+          <span class="tbar-name">Proteína</span>
+          <div class="tbar-track"><div class="tbar-fill" style="width:${day.protein_pct}%;background:#2D6145"></div></div>
+          <span class="tbar-val">${day.protein_pct}%</span>
+        </div>
+        <div class="tbar-row">
+          <span class="tbar-name">Carbohidratos</span>
+          <div class="tbar-track"><div class="tbar-fill" style="width:${day.carb_pct * 5}%;background:#7A7874"></div></div>
+          <span class="tbar-val">${day.carb_pct}%</span>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#4A8E6A"></span>Beneficioso para hígado</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#B8711A"></span>Usar con moderación</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#1A5272"></span>Pescado / omega-3</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#7A7874"></span>Info nutricional</div>
+    </div>`;
+
+  main.appendChild(panel);
 });
-
-document.getElementById('total-items').textContent = total;
-updateProgress();
-
-function check(el) {
-  el.classList.toggle('done');
-  const cat = el.closest('.category').id.replace('cat-', '');
-  updateCount(cat);
-  updateProgress();
-}
-
-function updateCount(catId) {
-  const all   = document.querySelectorAll(`#cat-${catId} .item`).length;
-  const done  = document.querySelectorAll(`#cat-${catId} .item.done`).length;
-  const el = document.getElementById(`cc-${catId}`);
-  if (el) el.textContent = done > 0 ? `${done}/${all}` : `${all} artículos`;
-}
-
-function updateProgress() {
-  const done  = document.querySelectorAll('.item.done').length;
-  const pct   = total > 0 ? Math.round(done / total * 100) : 0;
-  document.getElementById('pb-fill').style.width = pct + '%';
-  document.getElementById('checked-count').textContent = done + '/' + total;
-}
-
-function toggle(id) {
-  document.getElementById(id).classList.toggle('collapsed');
-}
 </script>
 </body>
 </html>
